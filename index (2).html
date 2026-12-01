@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hamilelik Şüphesi Rehberi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sakin, şefkatli, net — panik anında okunacak
+   IDEA: eczanedeki test çubuğunun sonuç penceresi
+   PICTURE: hesaplayıcı sonucu büyük bir "pencere" kartında
+   COLOUR and TYPE: beyaz zemin, derin mürdüm mürekkep, yumuşak gül alanı, acil için mercan; Figtree
+   LAYOUT: tek sütun, önce acil şerit, sonra hesaplayıcı, sonra rehber bölümleri */
+:root{color-scheme:light dark;--bg:light-dark(#fffaf4,#17222a);--ink:light-dark(#2f2a33,#f3f0ea);--soft:light-dark(#ffefe2,#223340);--line:light-dark(#f3d9c6,#33495a);--acc:light-dark(#1f8a7d,#6fd8c8);--peach:light-dark(#ffb38a,#ff9f73);--sun:light-dark(#ffd15c,#ffcf57);--pink:light-dark(#ff8fa3,#ff9db0);--sos:light-dark(#c8341f,#ff8a73);--sosbg:light-dark(#fdebe7,#3a1d1a);--ok:light-dark(#1f8a7d,#6fd8c8);--mut:light-dark(#6b6270,#b6c0c6)}
+.hero{position:relative;margin:20px 0 6px;border-radius:28px;overflow:hidden;background:linear-gradient(160deg,light-dark(#fff1e0,#1f3a45),light-dark(#e3f6f1,#183039))}
+.hero svg{display:block;width:100%;height:auto}
+h2{display:flex;align-items:center;gap:10px}
+.ic{width:36px;height:36px;flex:none;border-radius:12px;display:grid;place-items:center;background:var(--soft)}
+.ic svg{width:22px;height:22px;fill:none;stroke:var(--acc);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:no-preference){.ray{animation:spin 30s linear infinite;transform-origin:520px 70px}@keyframes spin{to{transform:rotate(360deg)}}.fl{animation:bob 4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px)}}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(5vw,16px)}
+.sos{background:var(--sosbg);border-bottom:2px solid var(--sos);padding:12px 0}
+.sos p{margin:0;font-size:15px}.sos b{color:var(--sos)}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.05;margin:28px 0 8px;text-wrap:balance}
+h2{font-size:24px;line-height:1.15;margin:0 0 12px;text-wrap:balance}
+.lead{color:var(--mut);margin:0 0 22px;max-width:60ch}
+.band{padding:28px 0;border-top:1px solid var(--line)}
+.card{background:var(--soft);border-radius:20px;padding:20px}
+label{display:block;font-weight:600;margin:14px 0 6px}
+label small{font-weight:400;color:var(--mut)}
+input[type=date],input[type=number]{width:100%;font:inherit;font-size:16px;padding:12px;min-height:48px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn{display:block;width:100%;margin-top:18px;min-height:52px;font:inherit;font-weight:800;font-size:17px;border:0;border-radius:14px;background:var(--acc);color:light-dark(#fff,#0f2422);cursor:pointer;box-shadow:0 6px 18px -8px var(--acc)}
+.win{margin-top:20px;border:2px solid var(--acc);border-radius:20px;background:var(--bg);padding:18px;display:none}
+.win.on{display:block}
+.big{font-size:clamp(28px,7vw,40px);font-weight:800;line-height:1.1;margin:4px 0 6px;color:var(--acc)}
+.row{padding:14px 0;border-top:1px solid var(--line)}.row:first-child{border-top:0;padding-top:0}
+.row h3{margin:0 0 2px;font-size:17px}.row p{margin:0}
+.alert{border-radius:14px;padding:14px;margin-top:12px;background:var(--sosbg);border-left:5px solid var(--sos)}
+.note{border-radius:14px;padding:14px;margin-top:12px;background:var(--soft);border-left:5px solid var(--ok)}
+.err{color:var(--sos);font-weight:600;margin-top:10px}.err.show{background:var(--sosbg);border-radius:12px;padding:12px 14px;font-size:17px}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:10px 0;margin:0;font-weight:400;cursor:pointer}
+.chk input{width:24px;height:24px;flex:none;margin-top:1px;accent-color:var(--sos)}
+ul,ol{padding-left:22px;margin:8px 0}li{margin:6px 0}
+.cty{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0 14px}.cty span{font-weight:600;margin-right:4px}
+.cty button{min-height:44px;padding:0 16px;font:inherit;font-weight:600;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.cty button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#0f2422)}
+.verd{margin-top:16px;border-radius:20px;padding:18px;background:var(--soft)}.verd p{margin:0}.verd .vt{font-size:14px;font-weight:700;color:var(--mut)}.verd .vv{font-size:clamp(22px,5.5vw,28px);font-weight:800;line-height:1.2;color:var(--acc);margin:4px 0 6px}.verd .vn{font-size:13px;color:var(--mut);margin-top:8px}
+.plan{margin-top:16px;border:2px solid var(--acc);border-radius:20px;padding:18px;background:var(--bg)}
+.plan .lvl{display:inline-block;font-size:14px;font-weight:800;padding:4px 12px;border-radius:999px;margin-bottom:8px}
+.lvl.a{background:var(--sosbg);color:var(--sos)}.lvl.b{background:light-dark(#fff4d6,#3a3218);color:light-dark(#8a5a00,#ffd15c)}.lvl.c{background:light-dark(#e6f5f1,#173430);color:var(--ok)}
+.plan h3{margin:0 0 6px;font-size:22px;line-height:1.2}.plan .steps{margin-top:6px}
+.sh{font-size:17px;margin:18px 0 2px}
+.src{padding-left:20px}.src li{margin:8px 0}.src a{color:var(--acc);overflow-wrap:anywhere}
+.tel{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.tel b{font-size:20px;white-space:nowrap}
+.tel a{color:var(--acc);font-weight:800;font-size:20px;text-decoration:none;white-space:nowrap}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px;scrollbar-width:none}.nav a{flex:none;padding:8px 14px;border-radius:999px;background:var(--soft);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;min-height:40px;display:flex;align-items:center}
+.calm{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--soft);color:var(--acc);font-weight:800;text-decoration:none;margin-bottom:16px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 14px}
+.seg button{min-height:52px;font:inherit;font-weight:700;font-size:15px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;padding:6px}
+.seg button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#0f2422)}
+.steps{counter-reset:s;list-style:none;padding:0}.steps li{counter-increment:s;position:relative;padding-left:44px;margin:12px 0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:32px;height:32px;border-radius:50%;background:var(--soft);color:var(--acc);font-weight:800;display:grid;place-items:center}
+.place{background:var(--soft);border-radius:18px;padding:16px;margin:10px 0}.place h3{margin:0 0 4px;font-size:17px}.place p{margin:2px 0}.place .tg{display:inline-block;font-size:13px;font-weight:700;color:var(--acc);margin-bottom:4px}
+.place a{color:var(--acc);font-weight:700}
+details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:14px 4px;font-weight:700;min-height:44px;list-style-position:outside}
+details p{margin:0 4px 14px}
+.br{display:grid;place-items:center;padding:20px 0}
+.ball{width:180px;height:180px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8,transparent 50%),linear-gradient(160deg,var(--peach),var(--pink));display:grid;place-items:center;color:#3b2228;font-weight:800;font-size:20px;transform:scale(.6);transition:transform 4s ease-in-out;box-shadow:0 20px 50px -20px var(--pink)}
+.sum{white-space:pre-wrap;background:var(--soft);border-radius:14px;padding:14px;font-size:15px;margin:10px 0}
+.btn2{min-height:44px;padding:0 18px;font:inherit;font-weight:700;border-radius:12px;border:1.5px solid var(--acc);background:var(--bg);color:var(--acc);cursor:pointer}
+.do,.dont{border-radius:16px;padding:14px 16px;margin:10px 0}.do{background:light-dark(#e6f5f1,#173430)}.dont{background:light-dark(#fdeeee,#3a1f22)}
+.do h3,.dont h3{margin:0 0 4px;font-size:17px}
+footer{color:var(--mut);font-size:14px;padding:24px 0 40px}
+@media (prefers-reduced-motion:no-preference){.win.on{animation:in .35s ease-out}@keyframes in{from{opacity:0;transform:translateY(8px)}}}
+</style>
+</head>
+<body>
+<div class="sos"><div class="wrap"><p data-t="sos"></p></div></div>
+<main class="wrap">
+<div class="hero" aria-hidden="true">
+<svg viewBox="0 0 640 230">
+<g class="ray" stroke="#ffd15c" stroke-width="5" stroke-linecap="round" opacity=".7">
+<line x1="520" y1="12" x2="520" y2="26"/><line x1="520" y1="114" x2="520" y2="128"/><line x1="462" y1="70" x2="476" y2="70"/><line x1="564" y1="70" x2="578" y2="70"/>
+<line x1="479" y1="29" x2="489" y2="39"/><line x1="551" y1="101" x2="561" y2="111"/><line x1="561" y1="29" x2="551" y2="39"/><line x1="489" y1="101" x2="479" y2="111"/></g>
+<circle cx="520" cy="70" r="34" fill="#ffd15c"/><circle cx="510" cy="60" r="12" fill="#fff" opacity=".35"/>
+<path d="M0 190 C120 150 220 210 330 180 S540 150 640 185 V230 H0Z" fill="#9fdccf" opacity=".7"/>
+<path d="M0 205 C140 185 260 230 400 205 S580 195 640 210 V230 H0Z" fill="#5cc0ae" opacity=".55"/>
+<g transform="translate(250 40) rotate(-12)">
+<rect x="0" y="0" width="64" height="168" rx="30" fill="#fff" stroke="#e7cdbb" stroke-width="3"/>
+<rect x="0" y="0" width="64" height="58" rx="30" fill="#7fd0c3"/><rect x="0" y="36" width="64" height="22" fill="#7fd0c3"/>
+<rect x="14" y="76" width="36" height="58" rx="10" fill="#fff6ee" stroke="#e7cdbb" stroke-width="2"/>
+<rect x="20" y="94" width="24" height="5" rx="2.5" fill="#ff8fa3"/><rect x="20" y="110" width="24" height="5" rx="2.5" fill="#ff8fa3" opacity=".35"/>
+<circle cx="32" cy="150" r="5" fill="#e7cdbb"/></g>
+<g class="fl"><path d="M120 92c-14-18-44-6-34 16 6 13 34 30 34 30s28-17 34-30c10-22-20-34-34-16z" fill="#ff8fa3"/></g>
+<g class="fl" style="animation-delay:1.3s"><path d="M398 120c-8-10-26-4-20 9 4 8 20 18 20 18s16-10 20-18c6-13-12-19-20-9z" fill="#ffb38a"/></g>
+<g transform="translate(60 168)"><line x1="0" y1="0" x2="0" y2="30" stroke="#3aa58c" stroke-width="4"/>
+<g fill="#ffb38a"><circle cx="0" cy="-10" r="9"/><circle cx="10" cy="0" r="9"/><circle cx="-10" cy="0" r="9"/><circle cx="0" cy="9" r="9"/></g><circle cx="0" cy="0" r="7" fill="#ffd15c"/></g>
+<g transform="translate(590 175)"><line x1="0" y1="0" x2="0" y2="28" stroke="#3aa58c" stroke-width="4"/>
+<g fill="#ff8fa3"><circle cx="0" cy="-9" r="8"/><circle cx="9" cy="0" r="8"/><circle cx="-9" cy="0" r="8"/><circle cx="0" cy="8" r="8"/></g><circle cx="0" cy="0" r="6" fill="#fff"/></g>
+<g fill="#ffd15c"><circle cx="190" cy="40" r="4"/><circle cx="430" cy="34" r="3"/><circle cx="360" cy="60" r="5" fill="#ff8fa3"/><circle cx="170" cy="150" r="4" fill="#7fd0c3"/></g>
+</svg></div>
+<div class="cty" role="group" aria-label="Dil / Langue"><span data-t="langQ"></span><button type="button" data-l="tr">Türkçe</button><button type="button" data-l="fr">Français</button></div>
+<h1 data-t="h1"></h1>
+<div class="cty" role="group" aria-label="Ülke / Pays"><span data-t="ctyQ"></span><button type="button" data-c="fr"></button><button type="button" data-c="tr"></button></div>
+<p class="lead" data-t="lead"></p>
+<a class="calm" href="#sakin" data-t="calmBtn"></a>
+<nav class="nav" aria-label="Bölümler">
+<a href="#hes" data-t="n1"></a><a href="#bel" data-t="n2"></a><a href="#tst" data-t="n3"></a><a href="#snr" data-t="n4"></a><a href="#genel" data-t="n11"></a><a href="#yer" data-t="n5"></a><a href="#sss" data-t="n6"></a><a href="#sakin" data-t="n7"></a><a href="#dst" data-t="n8"></a><a href="#partner" data-t="n9"></a><a href="#kaynak" data-t="n10"></a>
+</nav>
+
+<section class="card" aria-labelledby="hes">
+<h2 id="hes"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span><span data-t="h_hes"></span></h2>
+<form id="f" novalidate>
+<label for="ili" data-t="l_ili"></label>
+<input type="date" id="ili">
+<label for="adet" data-t="l_adet"></label>
+<input type="date" id="adet">
+<label for="dng" data-t="l_dng"></label>
+<input type="number" id="dng" value="28" min="20" max="45" inputmode="numeric">
+<button class="btn" type="button" id="calcB" data-t="calc"></button>
+<div class="err" id="err" role="alert"></div>
+</form>
+<div class="win" id="win" aria-live="polite"></div>
+<div id="sumBox" hidden>
+<h3 data-t="sumH" style="margin:18px 0 4px"></h3>
+<p data-t="sumP" style="margin:0;color:var(--mut)"></p>
+<div class="sum" id="sum"></div>
+<button type="button" class="btn2" id="copy" data-t="copy"></button> <span id="copied" role="status"></span>
+</div>
+</section>
+
+<section class="band" aria-labelledby="bel">
+<h2 id="bel"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/></svg></span><span data-t="h_bel"></span></h2>
+<p data-t="bel1"></p>
+<p data-t="bel2"></p>
+<h3 class="sh" data-t="cmH"></h3>
+<div id="cflags"></div>
+<h3 class="sh" data-t="rfH"></h3>
+<div id="flags"></div>
+<button type="button" class="btn" id="ev" data-t="evB"></button>
+<div id="fa" hidden aria-live="polite" style="margin-top:14px"></div>
+<div class="alert" id="fs" hidden data-t="fs"></div>
+</section>
+
+<section class="band" aria-labelledby="tst">
+<h2 id="tst"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="20" rx="4"/><path d="M10 11h4M10 15h4"/></svg></span><span data-t="h_tst"></span></h2>
+<ol data-t="tst"></ol>
+</section>
+
+<section class="band" aria-labelledby="snr">
+<h2 id="snr"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><span data-t="h_snr"></span></h2>
+<p data-t="rmQ"></p>
+<div class="seg" role="group"><button type="button" data-r="pos" data-t="rPos"></button><button type="button" data-r="neg" data-t="rNeg"></button><button type="button" data-r="unk" data-t="rUnk"></button></div>
+<div id="rm" aria-live="polite"></div>
+<div class="row" style="margin-top:14px"><h3 data-t="law_h"></h3><p id="law"></p></div>
+</section>
+
+<section class="band" aria-labelledby="genel">
+<h2 id="genel"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h9"/></svg></span><span data-t="h_gen"></span></h2>
+<p data-t="genP"></p>
+<button type="button" class="btn" id="genB" data-t="genB"></button>
+<div id="gen" aria-live="polite"></div>
+</section>
+
+<section class="band" aria-labelledby="yer">
+<h2 id="yer"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span data-t="h_yer"></span></h2>
+<div id="places"></div>
+</section>
+
+<section class="band" aria-labelledby="sss">
+<h2 id="sss"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg></span><span data-t="h_sss"></span></h2>
+<div id="faq"></div>
+</section>
+
+<section class="band" aria-labelledby="sakin">
+<h2 id="sakin"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h8"/></svg></span><span data-t="h_sakin"></span></h2>
+<p data-t="sak1"></p>
+<div class="br"><div class="ball" id="ball"><span id="bt"></span></div></div>
+<div style="text-align:center"><button type="button" class="btn2" id="bb" data-t="bStart"></button></div>
+<p data-t="sak2" style="margin-top:18px"></p>
+</section>
+
+<section class="band" aria-labelledby="dst">
+<h2 id="dst"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 11V7a2 2 0 0 1 4 0v4M11 10V5a2 2 0 0 1 4 0v6M15 9a2 2 0 0 1 4 0v4a8 8 0 0 1-8 8H10a6 6 0 0 1-5-3l-2-4a2 2 0 0 1 3.5-2L7 13"/></svg></span><span data-t="h_dst"></span></h2>
+<p data-t="dst"></p>
+<div class="alert" data-t="dstA"></div>
+<div style="margin-top:16px" id="tels"></div>
+</section>
+
+<section class="band" aria-labelledby="partner">
+<h2 id="partner"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20a6 6 0 0 1 12 0M10 20a6 6 0 0 1 12 0"/></svg></span><span data-t="h_par"></span></h2>
+<p data-t="par1"></p>
+<div class="do"><h3 data-t="parDoH"></h3><ul data-t="parDo"></ul></div>
+<div class="dont"><h3 data-t="parDontH"></h3><ul data-t="parDont"></ul></div>
+<div class="alert" data-t="parA"></div>
+<p data-t="par2" style="margin-top:14px"></p>
+</section>
+
+<section class="band" aria-labelledby="kaynak">
+<h2 id="kaynak"><span data-t="h_src"></span></h2>
+<p data-t="srcP"></p>
+<ul class="src">
+<li><a href="https://www.nhs.uk/conditions/pregnancy-and-baby/pregnancy-test/">NHS (İngiltere) – Pregnancy test</a></li>
+<li><a href="https://www.nhs.uk/conditions/ectopic-pregnancy/">NHS – Ectopic pregnancy</a></li>
+<li><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F1100">Service-Public.fr – Contraception d'urgence</a></li>
+<li><a href="https://www.sante.fr/node/9267117">Santé.fr – Conditions d'accès à l'IVG</a></li>
+<li><a href="https://www.info.gouv.fr/actualite/il-y-a-un-an-le-delai-legal-de-linterruption-volontaire-de-grossesse-passait-a-14-semaines">info.gouv.fr – Délai légal de l'IVG (14 semaines)</a></li>
+<li><a href="https://ivg.gouv.fr">ivg.gouv.fr</a></li>
+<li><a href="https://3114.fr">3114.fr – Numéro national de prévention du suicide</a></li>
+<li><a href="https://hsgm.saglik.gov.tr/depo/Mevzuat/Kanunlar/Nufus_Planlamasi_Hakkinda_Kanun_2827.pdf">T.C. Sağlık Bakanlığı – 2827 sayılı Nüfus Planlaması Hakkında Kanun</a></li>
+</ul>
+</section>
+
+<footer data-t="foot"></footer>
+</main>
+<script>
+{
+const T={
+tr:{
+langQ:"Dil:",ctyQ:"Nerede yaşıyorsunuz?",ctry:{fr:"Fransa",tr:"Türkiye"},
+sos:"<b>Acil durum:</b> Şiddetli karın ağrısı, kanama, bayılma ya da kendine zarar verme düşüncesi varsa hemen <b>{E}</b> arayın.",
+h1:"Hamile olabilir miyim?",
+lead:"Korkmak çok normal. Bu sayfa kesin sonucu söyleyemez, bunu yalnızca test söyler. Ama ne zaman test yapacağınızı, şu an ne yapmanız gerektiğini ve kimden yardım alacağınızı adım adım gösterir.",
+calmBtn:"Şu an panik mi hissediyorsunuz? Önce birlikte nefes alalım →",
+n1:"Tarihler",n2:"Belirtiler",n3:"Test",n4:"Sonuç",n5:"Nereye gidilir",n6:"Sorular",n7:"Sakinleş",n8:"Destek",n9:"Partnerler için",n10:"Kaynaklar",n11:"Genel değerlendirme",
+h_hes:"1. Tarihleri girin",l_ili:"Korunmasız ilişki tarihi <small>(biliyorsanız)</small>",l_adet:"Son adetinizin başladığı gün <small>(biliyorsanız; iki tarihten en az biri yeter)</small>",l_dng:"Adet döngünüz kaç gün? <small>(bilmiyorsanız 28 kalsın)</small>",calc:"Hesapla",
+sumH:"Doktora gösterilecek özet",sumP:"Randevuda kopyalayıp gösterebilirsiniz.",copy:"Özeti kopyala",copied:"Kopyalandı",copyFail:"Kopyalanamadı, metni basılı tutup seçin.",
+h_bel:"2. Belirtileriniz",
+bel1:"Bulantı, göğüslerde hassasiyet, yorgunluk, hafif kasık ağrısı hamilelikte de görülür, adet öncesinde ve stresli günlerde de. <b>Belirtiler tek başına hamile olup olmadığınızı göstermez.</b>",
+bel2:"Şu an yaşadıklarınızı işaretleyin, sonra değerlendirin. Hiçbiri yoksa boş bırakıp yine basabilirsiniz.",
+cmH:"Sık görülen belirtiler",rfH:"Dikkat gerektiren belirtiler",
+cflags:["Aşırı uyku hali ya da sürekli yorgunluk","Bulantı ya da kusma","Göğüslerde hassasiyet","Sık idrara çıkma","Hafif kasık krampı","Ruh hali değişimi, ağlama isteği"],
+cwhy:["<b>Aşırı uyku hali / yorgunluk:</b> Gebeliğin ilk haftalarında hormon değişiklikleri nedeniyle sık görülür. Ama yorgunluğun en yaygın nedenleri stres, kaygı, uykusuzluk ve depresyondur; kansızlık (demir eksikliği) ve tiroid sorunları da yapabilir. Bu belirsizlik dönemi de tek başına insanı yorar. Haftalarca sürüyorsa ya da her şeye karşı isteksizlik eşlik ediyorsa bir doktorla konuşun; basit bir kan testi nedenini gösterebilir.",
+"<b>Bulantı / kusma:</b> Gebelik bulantısı çoğu kadında gebeliğin 4.–6. haftası civarında, yani genellikle adet geciktikten sonra başlar. Kaygı, mide üşütmesi ya da yenilen bir şey de bulantı yapabilir. Hiçbir şey yiyip içemiyorsanız doktora görünün.",
+"<b>Göğüslerde hassasiyet:</b> Aynı hormonlar yüzünden hem adet öncesinde hem gebelikte çok sık görülür; tek başına ikisini ayırt ettirmez.",
+"<b>Sık idrara çıkma:</b> Gebelikte artabilir; ama çok sıvı içmek, kaygı ve idrar yolu enfeksiyonu da neden olur. İdrar yaparken yanma ya da ağrı varsa enfeksiyon olabilir, doktora görünün.",
+"<b>Hafif kasık krampı:</b> Adet öncesinde, yumurtlama döneminde ve gebeliğin başında görülebilir. Şiddetliyse ya da tek tarafta yoğunlaşıyorsa aşağıdaki listede işaretleyin.",
+"<b>Ruh hali değişimi:</b> Hormonlar hem adet öncesinde hem gebelikte duyguları etkiler; belirsizlik ve korku da tek başına bunu yapar. Ağır geliyorsa yalnız kalmayın; güvendiğiniz biriyle ya da {S} ile konuşun."],
+evCm:"<b>İşaretlediğiniz sık görülen belirtiler hamilelikte de, başka durumlarda da görülür.</b> Tek başına hamile olup olmadığınızı göstermez; cevabı test verir. Olası nedenleri:",
+gCm:"İşaretlediğiniz belirtiler ({X}) hamilelikte sık görülür ama stres, uykusuzluk ya da adet öncesi dönem gibi başka nedenlerden de olur. Bu yüzden olası sonucu değiştirmez; nedenlerini 2. bölümde görebilirsiniz.",
+evB:"Belirtilerimi değerlendir",
+evNone:"<b>Endişe verici bir belirti işaretlemediniz.</b> Hafif kramp, bulantı, yorgunluk ya da göğüs hassasiyeti tek başına tehlikeli değildir. Yukarıdaki hesaplamaya göre doğru günde test yapın. Belirtileriniz değişirse bu listeye tekrar bakın.",
+evUrg:"<b>Sakin olun: bu belirtilerin arkasından çoğu zaman ciddi bir şey çıkmaz.</b> Ama nedenini ancak muayene anlayabilir. Bu yüzden test sonucunu beklemeden <b>bugün</b> bir doktora ya da acil servise görünün. Ağrı ani ve çok şiddetliyse ya da bayılıyorsanız hemen {E} arayın. Gitmeniz büyük bir sorun olduğu anlamına gelmez; emin olmak içindir.",
+evFev:"<b>Ateş çoğu zaman basit bir enfeksiyondandır ve tedavi edilir.</b> Bugün bir doktora görünün. Ateş çok yüksekse, titreme ya da şiddetli karın ağrısı varsa beklemeden acile gidin.",
+evWhy:"Olası nedenler (bunlar yalnızca ihtimal, çoğu zaman daha basit bir sebep çıkar):",
+flags:["Şiddetli ya da tek tarafta yoğunlaşan karın/kasık ağrısı","Ağrıyla birlikte vajinal kanama","Baş dönmesi, bayılma ya da bayılacak gibi olma","Omuz ucunda açıklanamayan ağrı","Yüksek ateş","Kendime zarar verme düşünceleri"],
+fs:"<b>Şu an kendinize zarar vermeyi düşünüyorsanız lütfen yalnız kalmayın.</b> Hemen <b>{S}</b> arayın ya da yanınızdaki birine söyleyin. Bu korku ve çaresizlik geçici; hamilelik olsa da olmasa da çözümü var ve bu çözümü birlikte bulabilirsiniz. Hayatınız her şeyden değerli.",
+why:["Şiddetli ya da tek tarafta yoğunlaşan ağrı; yumurtalık kisti, apandisit ya da dış gebelik gibi muayene gereken bir durum olabilir.","Ağrıyla birlikte kanama; düşük ya da dış gebelik işareti olabilir. Hamile olmasanız bile muayene gerekir.","Baş dönmesi ya da bayılma; iç kanama ya da ciddi kan kaybının işareti olabilir.","Açıklanamayan omuz ucu ağrısı; karın içinde kanamanın (örneğin dış gebelikte) belirtisi olabilir.","Yüksek ateş; özellikle karın ağrısıyla birlikteyse, idrar yolu ya da rahim enfeksiyonu gibi tedavi gereken bir enfeksiyonun işareti olabilir."],
+h_tst:"3. Testi doğru yapmak",
+tst:"<li>Eczaneden gebelik testi alın. Reçete gerekmez, ucuzdur.</li><li>Test günün her saatinde yapılabilir. Çok erken test ediyorsanız <b>sabah ilk idrar</b> daha net sonuç verebilir.</li><li>Kutudaki talimatta yazan süre kadar bekleyin, erken bakmayın.</li><li><b>Soluk da olsa ikinci çizgi</b> çoğu zaman pozitif demektir.</li><li>Negatif çıktı ama adet hâlâ gelmediyse, 3–4 gün sonra tekrar yapın.</li><li>En kesin sonuç için doktordan <b>kan testi (beta-hCG)</b> isteyin. İlişkiden yaklaşık 2 hafta sonra güvenilir sonuç verir.</li>",
+h_snr:"4. Test sonucum ne çıktı?",rmQ:"Sonucunuzu seçin, size özel adımları gösterelim.",rPos:"Pozitif",rNeg:"Negatif",rUnk:"Emin değilim",
+rm:{
+pos:"<ol class='steps'><li><b>Derin bir nefes alın.</b> Şu an hiçbir karar vermek zorunda değilsiniz. Ev testinde pozitif sonuç çoğu zaman doğrudur.</li><li><b>Haftayı öğrenin.</b> Yukarıdaki hesaplayıcı kaba bir tahmin verir. Kesin haftayı ve gebeliğin rahim içinde olduğunu ultrason gösterir.</li><li><b>Bu hafta destek alın.</b> {DOC}</li><li><b>Seçenekleri dinleyin.</b> Devam etmek de sonlandırmak da sizin hakkınız. Doktor ya da ebe hepsini anlatır, kararı siz verirsiniz.</li><li><b>Güvendiğiniz birine söyleyin.</b> Bunu yalnız taşımayın.</li><li><b>Şiddetli ağrı, kanama ya da bayılma olursa</b> beklemeden {E} arayın.</li></ol>",
+neg:"<ol class='steps'><li><b>Test doğru zamanda mı yapıldı?</b> Yukarıdaki hesaplayıcıya bakın. Erken yapılan test yanlış negatif çıkabilir.</li><li><b>Adet 1 hafta içinde gelmezse</b> sabah idrarıyla tekrar test yapın.</li><li><b>Gecikme 2 haftayı geçerse</b> ya da ağrınız sürüyorsa doktora görünün. Stres, kilo değişimi ve hastalık da adeti geciktirir.</li><li><b>Bundan sonrası için:</b> Size uyan bir doğum kontrol yöntemini konuşmak için bir sağlık merkezine gidebilirsiniz.</li></ol>",
+unk:"<ol class='steps'><li><b>Soluk bir çizgi</b> genellikle düşük ama gerçek bir hormon seviyesi, yani çoğu zaman pozitif demektir.</li><li><b>Süre geçtikten sonra</b> beliren renksiz, gri çizgi buharlaşma çizgisi olabilir. Yalnızca talimattaki süre içinde okuyun.</li><li><b>2 gün sonra sabah ilk idrarla</b> tekrar test yapın. Hamilelik varsa çizgi koyulaşır.</li><li>Beklemek istemiyorsanız <b>kan testi (beta-hCG)</b> yaptırın. Kesin cevabı verir.</li></ol>"},
+law_h:"Yasal süre hakkında",
+h_yer:"6. Nereye gidilir?",
+h_sss:"7. Sık sorulan sorular",
+faq:[
+["Karnımdaki ağrı normal mi?","Hafif kramp ve kasık ağrısı adet öncesinde, stresli dönemde ve gebeliğin başında görülebilir. Ama şiddetli, tek tarafta yoğunlaşan, kanamayla birlikte gelen ya da baş dönmesi yapan ağrı normal değildir. O zaman beklemeden {E} arayın ya da acile gidin."],
+["Test yanlış çıkabilir mi?","Erken yapılan testlerde yanlış negatif sık görülür. Bu yüzden doğru günü bekleyin. Yanlış pozitif ise nadirdir. Bazı ilaçlarda ya da yakın zamanda düşük veya kürtaj olduysa görülebilir."],
+["Ertesi gün hapı kürtaj mı?","Hayır. Yumurtlamayı geciktirerek gebeliği önler. Var olan bir gebeliği sonlandırmaz, bebeğe de zarar vermez. Ne kadar erken alınırsa o kadar etkilidir."],
+["Kürtaj tehlikeli ya da çok ağrılı mı?","Yasal olarak sağlık kuruluşunda yapıldığında güvenli bir işlemdir. Adet sancısına benzer kramp ve kanama olabilir, ağrı kesici verilir. Kendi başınıza ilaç ya da yöntem denemeyin, bu tehlikelidir."],
+["Ailemin ya da başkasının bilmesi gerekir mi?","{PRIV}"],
+["Param ya da sigortam yok, ne yapabilirim?","{COST}"],
+["Hamileysem ve devam etmek istiyorsam?","Bir doktora ya da ebeye görünün. Erkenden folik asit başlamak, alkol ve sigarayı bırakmak önemlidir. Kararınız ne olursa olsun destek almayı hak ediyorsunuz."]],
+h_sakin:"8. Biraz sakinleşelim",
+sak1:"Korku vücudu alarma geçirir, düşünmeyi zorlaştırır. Bir dakika boyunca topla birlikte nefes alın: 4 saniye alın, 4 saniye tutun, 6 saniye verin.",
+bStart:"Nefes egzersizini başlat",bStop:"Durdur",bIn:"Nefes al",bHold:"Tut",bOut:"Yavaşça ver",
+sak2:"<b>Hâlâ çok gerginseniz:</b> Etrafınızda gördüğünüz 5 şeyi, dokunabildiğiniz 4 şeyi, duyduğunuz 3 sesi sayın. Bu, zihni şu ana geri getirir. Bir bardak su için ve güvendiğiniz birini arayın.",
+h_dst:"9. Yalnız değilsiniz",
+dst:"Bu belirsizlik çok ağır gelebilir. Korku, utanç, öfke hissetmek normaldir. Güvendiğiniz bir kişiye, partnerinize, bir arkadaşınıza ya da ailenizden birine şimdi söyleyin. Bunu tek başınıza taşımak zorunda değilsiniz.",
+dstA:"<b>Kendinize zarar vermeyi düşünüyorsanız</b> lütfen şimdi <b>{S}</b> arayın ya da yanınızdaki birine söyleyin. Bu duygular geçer, sorunun çözümü vardır ve hayatınız her şeyden değerli.",
+h_par:"10. Partnerler için",
+par1:"Sevdiğiniz kişi hamile olmaktan korkuyorsa, şu an en çok ihtiyacı olan şey yanında sakin biri. Çözümü sizin bulmanız gerekmiyor; yalnız olmadığını hissettirmeniz yeterli.",
+parDoH:"Yapın",parDo:"<li>\"Ne olursa olsun yanındayım\" deyin ve bunu gösterin.</li><li>Önce dinleyin. Ne hissettiğini sorun.</li><li>Pratik destek olun: testi siz alın, randevuyu birlikte ayarlayın, yanında gidin, masraflara katılın.</li><li>Karar onun bedeniyle ilgili. Fikrinizi sorarsa dürüstçe söyleyin ama baskı yapmayın.</li><li>Kendine zarar vermekten söz ediyorsa ciddiye alın, açıkça sorun ve yalnız bırakmayın.</li>",
+parDontH:"Söylemeyin",parDont:"<li>\"Neden dikkat etmedin?\" ya da suçlayan herhangi bir söz</li><li>\"Benden olduğuna emin misin?\"</li><li>\"Abartıyorsun\", \"Sakin ol\" gibi duygusunu küçümseyen sözler</li><li>Ortadan kaybolmak ya da mesajlara cevap vermemek</li>",
+parA:"<b>Kendine zarar vereceğinden korkuyorsanız:</b> {PS}",
+par2:"Siz de korkmuş olabilirsiniz, bu normal. Kendinize de bir destekçi bulun; güvendiğiniz bir arkadaşla konuşun.",
+h_gen:"5. Genel değerlendirme",genP:"Yukarıda girdiğiniz tarihleri, işaretlediğiniz belirtileri ve test sonucunuzu birlikte değerlendirip size öncelik sırasına göre bir plan çıkaralım. Doldurmadığınız kısımlar varsa sorun değil.",genB:"Genel değerlendirme yap",
+g:{vT:"Olası sonuç",
+vPos:["Büyük ihtimalle hamilesiniz.","Ev testinde pozitif sonuç neredeyse her zaman doğrudur. Bir doktor ya da kan testiyle doğrulatın."],
+vNegOk:["Büyük ihtimalle hamile değilsiniz.","Test doğru zamanda yapılmış ve negatif çıkmış."],
+vNegEarly:["Muhtemelen hamile değilsiniz, ama henüz kesin değil.","Test erken yapılmış olabilir; doğru günde tekrarlanan test kesinleştirir."],
+vNegNo:["Muhtemelen hamile değilsiniz.","Testin doğru zamanda yapılıp yapılmadığını görmek için tarihleri de girin."],
+vUnk:["Muhtemelen hamilesiniz.","Soluk da olsa ikinci çizgi çoğu zaman pozitiftir; 2 gün sonra tekrarlanan test ya da kan testi kesinleştirir."],
+vAft:["Bu ilişkiden hamile olma ihtimaliniz çok düşük.","İlişkiden sonra normal bir adet görmüşsünüz."],
+vLate:["Hamile olma ihtimaliniz ciddi.","Korunmasız ilişki sonrası adet gecikmesinin en sık sebeplerinden biri hamileliktir, ama stres de adeti geciktirebilir. Bugün yapacağınız tek bir test cevabı verir."],
+vNone:["Henüz bir çıkarım yapılamaz.","Tarih ya da test sonucu girmediniz; belirtiler tek başına hamileliği göstermez."],
+vLate1:["Hamile olma ihtimali var.","Adetiniz birkaç gün gecikmiş. Bu sık görülür ve her zaman hamilelik demek değildir; birkaç gün içinde yapılacak test netleştirir."],
+vLow:["Muhtemelen hamile değilsiniz.","Adet gecikmesi ya da pozitif test gibi bir işaret yok. Belirtiler tek başına hamileliği göstermez ve tek bir korunmasız ilişkiden hamile kalma ihtimali çoğu durumda düşüktür. Kesin cevabı yalnızca test verir."],
+vNote:"Bu çıkarım tıbbi teşhis değildir; yalnızca girdiğiniz bilgilere dayanır.",
+lvlA:"Bugün",lvlB:"Bu hafta",lvlC:"Şimdilik sakin",
+hA:"Bugün yapmanız gereken bir şey var",hB:"Bu hafta atmanız gereken birkaç adım var",hC:"Şu an acil bir durum görünmüyor",
+self:"<b>Önce kendinize iyi bakın.</b> Kendinize zarar vermeyi düşündüğünüzü işaretlediniz. Lütfen şimdi yalnız kalmayın: {S} hattını arayın ya da yanınızdaki birine söyleyin. Bu korku geçici, çözümü var.",
+urg:"<b>İşaretlediğiniz belirtiler için bugün muayene olun.</b> Çoğu zaman ciddi bir şey çıkmaz ama emin olmak gerekir. Ağrı ani ve çok şiddetliyse ya da bayılıyorsanız hemen {E} arayın.",
+fev:"<b>Ateşiniz için bugün bir doktora görünün.</b> Çoğu zaman tedavisi kolay bir enfeksiyondur.",
+ec:"<b>Ertesi gün hapı için hâlâ zaman var.</b> İlişkinin üzerinden {N} gün geçmiş; 5 güne kadar etkili türleri var. Bugün bir eczaneye gidin.",
+pos:"<b>Testiniz pozitif.</b> Bu hafta bir doktor, ebe ya da sağlık merkeziyle görüşün. {DOC}",
+posW:"Tahmini süre: <b>{W}</b>. Kesin haftayı ultrason gösterir.",
+left:"Fransa'daki yasal süreye göre tahminen <b>{L}</b> daha var. Zamanınız var; acele etmeden ama gecikmeden ilerleyin.",
+over:"Kaba hesaba göre yasal süreye yakın olabilirsiniz. Hesap kesin değil, hemen 0 800 08 11 11'i arayın.",
+unk:"<b>Sonuç belirsiz.</b> 2 gün sonra sabah idrarıyla tekrar test yapın ya da kan testi (beta-hCG) yaptırın.",
+negOk:"<b>Negatif sonucunuz güvenilir görünüyor.</b> Test doğru zamanda yapılmış; hamile olma ihtimaliniz düşük. Adet 1 hafta içinde gelmezse tekrar test yapın.",
+negEarly:"<b>Test erken yapılmış olabilir.</b> Negatif sonuç henüz kesin değil. {D} günü tekrar test yapın.",
+negNoDate:"<b>Testiniz negatif.</b> Testin doğru zamanda yapılıp yapılmadığını görmek için tarihleri girin. Adet gelmezse birkaç gün sonra tekrar test yapın.",
+testNow:"<b>Bugün ev testi yapabilirsiniz.</b> Sonucu yukarıdaki 4. bölümde seçip tekrar değerlendirin.",
+testWait:"<b>Ev testi için en doğru gün: {D}.</b> Daha önce yapılan test yanlış negatif çıkabilir.",
+noDate:"Test zamanını hesaplayabilmemiz için 1. bölüme en az bir tarih girin.",
+aft:"İlişkiden sonra adet görmüşsünüz. Normal bir adetse bu ilişkiden hamile kalma ihtimali çok düşük.",
+late:"Adetiniz <b>{N} gün</b> gecikmiş.",
+end:"Ne çıkarsa çıksın, bunu tek başınıza taşımak zorunda değilsiniz. Güvendiğiniz biriyle konuşun."},
+h_src:"Kaynaklar",srcP:"Sayfadaki tıbbi ve yasal bilgiler aşağıdaki resmi kaynaklarla karşılaştırıldı. Sayfayı henüz bir doktor ya da ebe incelemedi.",
+foot:"Bu sayfa bilgilendirme amaçlıdır, tıbbi teşhis koymaz. Kesin bilgi için test yapın ve bir sağlık çalışanına danışın. Girdiğiniz tarihler hiçbir yere gönderilmez. Adres ve telefonlar değişebilir, gitmeden önce arayarak doğrulayın.",
+eNo:"Lütfen en az bir tarih girin: ilişki tarihi ya da son adetinizin başladığı gün.",eGen:"Bir şeyler ters gitti. Tarihleri kontrol edip tekrar deneyin.",
+noSex:`<div class="row"><p>İlişki tarihini de girerseniz ertesi gün hapı ve kan testi zamanını da hesaplarız.</p></div>`,eFut:"Gelecekteki bir tarih girilemez.",
+ec:(n,x)=>`<div class="alert"><b>Hâlâ acil kontrasepsiyon için zaman olabilir.</b> "Ertesi gün hapı" ilk 72 saatte daha etkilidir, bazı türleri 5 güne (120 saate) kadar kullanılabilir. ${n?`Üzerinden ${n} gün geçmiş.`:"İlişki bugün olmuş."} <b>Hemen bir eczaneye gidin.</b> ${x}</div>`,
+nowT:a=>`<div class="row"><p>Ev testi için</p><div class="big">Bugün test yapabilirsiniz</div><p>Sonuç artık güvenilir olmalı. Negatif çıkar ve adet gelmezse ${a} günü tekrar deneyin.</p></div>`,
+waitT:(d,k)=>`<div class="row"><p>Ev testi için en erken güvenilir gün</p><div class="big">${d}</div><p>${k} gün kaldı. Daha önce yapılan test, hamilelik olsa bile negatif çıkabilir.</p></div>`,
+blood:(ok,d)=>`<div class="row"><h3>Kan testi (beta-hCG)</h3><p>${ok?'Şu an yaptırabilirsiniz, en kesin sonucu verir.':d+' gününden itibaren yaptırabilirsiniz.'}</p></div>`,
+sure:d=>`<div class="row"><h3>Kesin negatif için</h3><p>${d} günü (ilişkiden 3 hafta sonra) yapılan negatif test, hamileliği büyük ölçüde dışlar.</p></div>`,
+sure2:`<div class="row"><h3>3 hafta geçti</h3><p>Şu an yapılacak negatif test büyük ölçüde güvenilirdir.</p></div>`,
+exp:(d,late)=>`<div class="row"><h3>Beklenen adet günü</h3><p>${d}${late?` — <b>${late} gün gecikme</b> var.`:'.'}</p></div>`,
+wk:(w,d,lmp)=>`<div class="row"><h3>Hamilelik varsa tahmini süre</h3><p><b>${w} hafta ${d} gün</b> ${lmp?'(son adete göre)':'(ilişki tarihine göre kaba tahmin)'}. Doktorlar haftayı son adetten sayar. Kesin süreyi ultrason belirler.</p></div>`,
+urg:x=>`<div class="note"><b>Zaman önemli.</b> Hamilelik ihtimali varsa bu hafta içinde test yapın ve sağlık desteği alın. ${x}</div>`,
+after:`<div class="note"><b>İlişkiden sonra adet gördünüz.</b> Bu normal bir adetse, o ilişkiden hamile kalma ihtimali çok düşüktür. Kanama her zamankinden çok az, kısa ya da farklıysa yine de test yapın.</div>`,
+left:(w,d)=>`<div class="note"><b>Fransa'daki yasal süre:</b> hamilelik varsa tahminen <b>${w} hafta ${d} gün</b> daha var. Süre bitmemiş olabilir; panik yapmayın ama gecikmeyin.</div>`,
+over:`<div class="note"><b>Fransa'daki yasal süre:</b> bu kaba hesaba göre sınırda olabilir. Hesap kesin değil; hemen 0 800 08 11 11'i arayın ve ultrason yaptırın.</div>`
+},
+fr:{
+langQ:"Langue :",ctyQ:"Où vivez-vous ?",ctry:{fr:"France",tr:"Turquie"},
+sos:"<b>Urgence :</b> en cas de forte douleur au ventre, de saignement, de malaise ou d'idées de vous faire du mal, appelez tout de suite le <b>{E}</b>.",
+h1:"Suis-je enceinte ?",
+lead:"Avoir peur, c'est normal. Cette page ne peut pas vous donner de réponse certaine : seul un test le peut. Mais elle vous montre, étape par étape, quand faire le test, quoi faire maintenant et à qui demander de l'aide.",
+calmBtn:"Vous paniquez ? Respirons d'abord ensemble →",
+n1:"Dates",n2:"Symptômes",n3:"Test",n4:"Résultat",n5:"Où aller",n6:"Questions",n7:"Se calmer",n8:"Soutien",n9:"Partenaires",n10:"Sources",n11:"Bilan",
+h_hes:"1. Entrez les dates",l_ili:"Date du rapport non protégé <small>(si vous la savez)</small>",l_adet:"Premier jour de vos dernières règles <small>(si vous le savez ; une des deux dates suffit)</small>",l_dng:"Durée de votre cycle en jours <small>(laissez 28 si vous ne savez pas)</small>",calc:"Calculer",
+sumH:"Résumé à montrer au médecin",sumP:"Copiez-le et montrez-le lors du rendez-vous.",copy:"Copier le résumé",copied:"Copié",copyFail:"Copie impossible : appuyez longuement sur le texte pour le sélectionner.",
+h_bel:"2. Vos symptômes",
+bel1:"Nausées, seins sensibles, fatigue, légères douleurs au bas-ventre : on les ressent pendant une grossesse, mais aussi avant les règles ou en période de stress. <b>Les symptômes seuls ne disent pas si vous êtes enceinte.</b>",
+bel2:"Cochez ce que vous ressentez en ce moment, puis lancez l'évaluation. Si rien ne correspond, laissez vide et appuyez quand même.",
+cmH:"Symptômes fréquents",rfH:"Signes qui demandent de l'attention",
+cflags:["Grande envie de dormir ou fatigue permanente","Nausées ou vomissements","Seins sensibles","Envies fréquentes d'uriner","Légères crampes au bas-ventre","Sautes d'humeur, envie de pleurer"],
+cwhy:["<b>Somnolence / fatigue :</b> fréquente en début de grossesse à cause des hormones. Mais les causes les plus courantes de fatigue sont le stress, l'anxiété, le manque de sommeil et la dépression ; l'anémie (manque de fer) et les problèmes de thyroïde aussi. Cette période d'incertitude fatigue à elle seule. Si cela dure des semaines ou s'accompagne d'une perte d'envie pour tout, parlez-en à un médecin : une simple prise de sang peut trouver la cause.",
+"<b>Nausées / vomissements :</b> chez la plupart des femmes, les nausées de grossesse commencent vers 4 à 6 semaines de grossesse, donc en général après le retard de règles. L'anxiété, une gastro ou un aliment peuvent aussi en donner. Si vous ne gardez rien, consultez.",
+"<b>Seins sensibles :</b> très fréquent avant les règles comme en début de grossesse, à cause des mêmes hormones ; cela ne permet pas de faire la différence.",
+"<b>Envies fréquentes d'uriner :</b> possible pendant la grossesse, mais aussi si l'on boit beaucoup, avec l'anxiété ou une infection urinaire. Brûlures ou douleurs en urinant : consultez, c'est peut-être une infection.",
+"<b>Légères crampes :</b> possibles avant les règles, à l'ovulation et en début de grossesse. Si elles sont fortes ou d'un seul côté, cochez-les dans la liste suivante.",
+"<b>Sautes d'humeur :</b> les hormones agissent sur les émotions avant les règles comme pendant la grossesse ; l'incertitude et la peur suffisent aussi. Si c'est trop lourd, ne restez pas seule : parlez à quelqu'un de confiance ou au {S}."],
+evCm:"<b>Les symptômes fréquents cochés existent pendant la grossesse comme en dehors.</b> Ils ne disent pas à eux seuls si vous êtes enceinte ; seul un test le peut. Causes possibles :",
+gCm:"Les symptômes cochés ({X}) sont fréquents pendant la grossesse, mais aussi avec le stress, le manque de sommeil ou avant les règles. Ils ne changent donc pas la conclusion ; leurs causes sont détaillées dans la partie 2.",
+evB:"Évaluer mes symptômes",
+evNone:"<b>Vous n'avez coché aucun signe inquiétant.</b> De légères crampes, des nausées, de la fatigue ou des seins sensibles ne sont pas dangereux en soi. Faites le test au bon jour selon le calcul plus haut. Si vos symptômes changent, revenez à cette liste.",
+evUrg:"<b>Pas de panique : le plus souvent, ces signes ne cachent rien de grave.</b> Mais seul un examen peut le dire. Sans attendre le résultat du test, consultez <b>aujourd'hui</b> un médecin ou les urgences. Si la douleur est soudaine et très forte, ou si vous vous évanouissez, appelez tout de suite le {E}. Consulter ne veut pas dire que c'est grave : c'est pour être sûre.",
+evFev:"<b>La fièvre vient le plus souvent d'une infection simple qui se soigne.</b> Consultez un médecin aujourd'hui. Si elle est très forte, avec des frissons ou une forte douleur au ventre, allez aux urgences sans attendre.",
+evWhy:"Causes possibles (ce ne sont que des possibilités ; souvent, la cause est plus simple) :",
+flags:["Douleur forte au ventre, ou surtout d'un seul côté","Saignements avec douleur","Vertiges, malaise ou évanouissement","Douleur inexpliquée au bout de l'épaule","Forte fièvre","Idées de me faire du mal"],
+fs:"<b>Si vous pensez à vous faire du mal en ce moment, ne restez pas seule.</b> Appelez tout de suite le <b>{S}</b> ou dites-le à quelqu'un près de vous. Cette peur et ce sentiment d'impasse sont passagers ; enceinte ou non, il existe des solutions, et on peut les trouver avec vous. Votre vie compte plus que tout.",
+why:["Une douleur forte ou d'un seul côté : un kyste de l'ovaire, une appendicite ou une grossesse extra-utérine, qui doivent être examinés.","Des saignements avec douleur : une fausse couche ou une grossesse extra-utérine. Même sans grossesse, il faut consulter.","Des vertiges ou un malaise : une hémorragie interne ou une perte de sang importante.","Une douleur inexpliquée au bout de l'épaule : un saignement dans le ventre (par exemple lors d'une grossesse extra-utérine).","Une forte fièvre : surtout avec des douleurs au ventre, une infection (urinaire ou de l'utérus) qui doit être soignée."],
+h_tst:"3. Bien faire le test",
+tst:"<li>Achetez un test de grossesse en pharmacie (ou en supermarché), sans ordonnance.</li><li>Le test peut se faire à toute heure. Si vous testez très tôt, <b>les premières urines du matin</b> peuvent donner un résultat plus net.</li><li>Attendez le temps indiqué sur la notice, pas avant.</li><li><b>Une deuxième ligne, même pâle,</b> veut le plus souvent dire positif.</li><li>Négatif mais toujours pas de règles ? Refaites-le 3 à 4 jours plus tard.</li><li>Pour un résultat sûr, demandez une <b>prise de sang (bêta-hCG)</b>, fiable environ 2 semaines après le rapport.</li>",
+h_snr:"4. Quel est mon résultat ?",rmQ:"Choisissez votre résultat pour voir les étapes adaptées.",rPos:"Positif",rNeg:"Négatif",rUnk:"Je ne sais pas",
+rm:{
+pos:"<ol class='steps'><li><b>Respirez.</b> Vous n'avez aucune décision à prendre tout de suite. Un test urinaire positif est presque toujours juste.</li><li><b>Connaître l'âge de la grossesse.</b> Le calculateur donne une estimation ; l'échographie donne l'âge exact et vérifie que la grossesse est bien dans l'utérus.</li><li><b>Demandez de l'aide cette semaine.</b> {DOC}</li><li><b>Écoutez toutes les options.</b> Poursuivre ou interrompre la grossesse : c'est votre droit et votre choix.</li><li><b>Parlez-en à quelqu'un de confiance.</b> Ne restez pas seule avec ça.</li><li><b>Forte douleur, saignement ou malaise :</b> appelez le {E} sans attendre.</li></ol>",
+neg:"<ol class='steps'><li><b>Le test a-t-il été fait au bon moment ?</b> Vérifiez avec le calculateur : un test trop tôt peut être faussement négatif.</li><li><b>Pas de règles dans la semaine ?</b> Refaites un test avec les urines du matin.</li><li><b>Retard de plus de 2 semaines</b> ou douleur qui continue : consultez. Le stress, un changement de poids ou une maladie retardent aussi les règles.</li><li><b>Pour la suite :</b> un centre de santé sexuelle peut vous aider à choisir une contraception adaptée.</li></ol>",
+unk:"<ol class='steps'><li><b>Une ligne pâle</b> signifie le plus souvent un taux d'hormone faible mais réel : c'est en général positif.</li><li><b>Une ligne grise apparue après le temps indiqué</b> peut être une ligne d'évaporation. Lisez seulement dans le délai de la notice.</li><li><b>Refaites un test 2 jours plus tard</b> avec les premières urines du matin : en cas de grossesse, la ligne fonce.</li><li>Pour ne pas attendre, faites une <b>prise de sang (bêta-hCG)</b> : c'est la réponse sûre.</li></ol>"},
+law_h:"À propos du délai légal",
+h_yer:"6. Où aller ?",
+h_sss:"7. Questions fréquentes",
+faq:[
+["Ma douleur au ventre est-elle normale ?","De légères crampes peuvent arriver avant les règles, avec le stress ou en début de grossesse. Mais une douleur forte, surtout d'un côté, avec saignement ou vertiges, n'est pas normale : appelez le {E} ou allez aux urgences."],
+["Le test peut-il se tromper ?","Un test fait trop tôt est souvent faussement négatif : attendez le bon jour. Un faux positif est rare (certains médicaments, fausse couche ou IVG récente)."],
+["La pilule du lendemain est-elle un avortement ?","Non. Elle retarde l'ovulation pour éviter une grossesse. Elle n'interrompt pas une grossesse déjà commencée. Plus elle est prise tôt, plus elle est efficace."],
+["L'IVG est-elle dangereuse ou très douloureuse ?","Faite légalement par un professionnel, c'est un acte sûr. Il peut y avoir des crampes comme des règles douloureuses et des saignements ; des antidouleurs sont donnés. N'essayez jamais de méthode seule : c'est dangereux."],
+["Ma famille doit-elle être au courant ?","{PRIV}"],
+["Je n'ai pas d'argent ou pas de mutuelle ?","{COST}"],
+["Si je suis enceinte et que je veux garder la grossesse ?","Consultez un médecin ou une sage-femme. Commencer tôt l'acide folique et arrêter l'alcool et le tabac est important. Quel que soit votre choix, vous méritez d'être accompagnée."]],
+h_sakin:"8. Prenons un moment pour se calmer",
+sak1:"La peur met le corps en alerte et empêche de réfléchir. Respirez pendant une minute avec le cercle : inspirez 4 secondes, retenez 4 secondes, expirez 6 secondes.",
+bStart:"Commencer l'exercice",bStop:"Arrêter",bIn:"Inspirez",bHold:"Retenez",bOut:"Expirez doucement",
+sak2:"<b>Toujours très tendue ?</b> Nommez 5 choses que vous voyez, 4 que vous pouvez toucher, 3 sons que vous entendez. Cela ramène l'esprit au moment présent. Buvez un verre d'eau et appelez quelqu'un de confiance.",
+h_dst:"9. Vous n'êtes pas seule",
+dst:"Cette incertitude peut être très lourde. Avoir peur, honte ou être en colère, c'est normal. Parlez-en maintenant à quelqu'un de confiance : votre partenaire, une amie, un proche. Vous n'avez pas à porter cela seule.",
+dstA:"<b>Si vous pensez à vous faire du mal,</b> appelez maintenant le <b>{S}</b> ou dites-le à quelqu'un près de vous. Ces pensées passent, il existe des solutions, et votre vie compte plus que tout.",
+h_par:"10. Pour les partenaires",
+par1:"Si la personne que vous aimez a peur d'être enceinte, ce dont elle a le plus besoin, c'est de quelqu'un de calme à ses côtés. Vous n'avez pas à tout résoudre : montrez-lui qu'elle n'est pas seule.",
+parDoH:"À faire",parDo:"<li>Dites « Quoi qu'il arrive, je suis là » et prouvez-le.</li><li>Écoutez d'abord. Demandez-lui ce qu'elle ressent.</li><li>Aidez concrètement : achetez le test, prenez rendez-vous ensemble, accompagnez-la, partagez les frais.</li><li>C'est son corps : si elle vous demande votre avis, soyez honnête, sans faire pression.</li><li>Si elle parle de se faire du mal, prenez-le au sérieux, posez la question franchement et ne la laissez pas seule.</li>",
+parDontH:"À ne pas dire",parDont:"<li>« Pourquoi tu n'as pas fait attention ? » ou tout reproche</li><li>« Tu es sûre que c'est de moi ? »</li><li>« Tu exagères », « Calme-toi » : ça minimise ce qu'elle ressent</li><li>Disparaître ou ne plus répondre aux messages</li>",
+parA:"<b>Si vous craignez qu'elle se fasse du mal :</b> {PS}",
+par2:"Vous aussi, vous avez peut-être peur, c'est normal. Trouvez aussi du soutien pour vous : parlez à un ami de confiance.",
+h_gen:"5. Bilan général",genP:"Nous combinons les dates saisies, les symptômes cochés et le résultat de votre test pour vous proposer un plan par ordre de priorité. Ce n'est pas grave si certaines parties sont vides.",genB:"Faire le bilan",
+g:{vT:"Conclusion probable",
+vPos:["Vous êtes très probablement enceinte.","Un test urinaire positif est presque toujours juste. Faites-le confirmer par un médecin ou une prise de sang."],
+vNegOk:["Vous n'êtes très probablement pas enceinte.","Le test a été fait au bon moment et il est négatif."],
+vNegEarly:["Probablement pas enceinte, mais ce n'est pas encore sûr.","Le test a peut-être été fait trop tôt ; un nouveau test au bon jour le confirmera."],
+vNegNo:["Vous n'êtes probablement pas enceinte.","Entrez aussi les dates pour savoir si le test a été fait au bon moment."],
+vUnk:["Vous êtes probablement enceinte.","Une deuxième ligne, même pâle, est le plus souvent positive ; un nouveau test dans 2 jours ou une prise de sang le confirmera."],
+vAft:["Une grossesse liée à ce rapport est très peu probable.","Vous avez eu des règles normales après le rapport."],
+vLate:["Une grossesse est sérieusement possible.","Après un rapport non protégé, une grossesse est l'une des causes les plus fréquentes d'un retard de règles, mais le stress peut aussi retarder les règles. Un seul test aujourd'hui donnera la réponse."],
+vNone:["Aucune conclusion possible pour l'instant.","Vous n'avez saisi ni date ni résultat de test ; les symptômes seuls ne montrent pas une grossesse."],
+vLate1:["Une grossesse est possible.","Vos règles ont quelques jours de retard. C'est fréquent et ne veut pas toujours dire grossesse ; un test dans quelques jours tranchera."],
+vLow:["Vous n'êtes probablement pas enceinte.","Il n'y a ni retard de règles ni test positif. Les symptômes seuls ne montrent pas une grossesse, et le risque après un seul rapport non protégé est le plus souvent faible. Seul un test donne une réponse sûre."],
+vNote:"Cette conclusion n'est pas un diagnostic médical ; elle repose seulement sur les informations saisies.",
+lvlA:"Aujourd'hui",lvlB:"Cette semaine",lvlC:"Pas d'urgence",
+hA:"Il y a quelque chose à faire aujourd'hui",hB:"Quelques étapes à faire cette semaine",hC:"Rien d'urgent pour le moment",
+self:"<b>Prenez d'abord soin de vous.</b> Vous avez coché des idées de vous faire du mal. S'il vous plaît, ne restez pas seule : appelez le {S} ou parlez-en à quelqu'un près de vous. Cette peur est passagère, il existe des solutions.",
+urg:"<b>Faites-vous examiner aujourd'hui pour les signes cochés.</b> Le plus souvent ce n'est rien de grave, mais il faut en être sûre. Si la douleur est soudaine et très forte ou si vous vous évanouissez, appelez tout de suite le {E}.",
+fev:"<b>Consultez un médecin aujourd'hui pour la fièvre.</b> Le plus souvent, c'est une infection qui se soigne facilement.",
+ec:"<b>Il est encore temps pour la pilule du lendemain.</b> Le rapport date de {N} jour(s) ; certaines sont efficaces jusqu'à 5 jours. Allez en pharmacie aujourd'hui.",
+pos:"<b>Votre test est positif.</b> Prenez contact cette semaine avec un médecin, une sage-femme ou un centre de santé. {DOC}",
+posW:"Âge estimé : <b>{W}</b>. Seule l'échographie donne l'âge exact.",
+left:"Selon le délai légal en France, il reste environ <b>{L}</b>. Vous avez le temps : avancez sans précipitation, mais sans attendre.",
+over:"Selon un calcul approximatif, vous pourriez être proche du délai légal. Ce n'est pas sûr : appelez vite le 0 800 08 11 11.",
+unk:"<b>Résultat incertain.</b> Refaites un test dans 2 jours avec les urines du matin, ou faites une prise de sang (bêta-hCG).",
+negOk:"<b>Votre résultat négatif semble fiable.</b> Le test a été fait au bon moment ; une grossesse est peu probable. Si les règles ne viennent pas dans la semaine, refaites un test.",
+negEarly:"<b>Le test a peut-être été fait trop tôt.</b> Le négatif n'est pas encore sûr. Refaites-le le {D}.",
+negNoDate:"<b>Votre test est négatif.</b> Entrez les dates pour savoir s'il a été fait au bon moment. Si les règles ne viennent pas, refaites-le dans quelques jours.",
+testNow:"<b>Vous pouvez faire un test urinaire aujourd'hui.</b> Choisissez ensuite le résultat dans la partie 4 et refaites le bilan.",
+testWait:"<b>Meilleur jour pour le test urinaire : {D}.</b> Un test fait avant peut être faussement négatif.",
+noDate:"Entrez au moins une date dans la partie 1 pour que nous calculions le bon moment du test.",
+aft:"Vous avez eu vos règles après le rapport. Si c'étaient des règles normales, une grossesse liée à ce rapport est très peu probable.",
+late:"Vos règles ont <b>{N} jour(s)</b> de retard.",
+end:"Quel que soit le résultat, vous n'avez pas à porter cela seule. Parlez-en à quelqu'un de confiance."},
+h_src:"Sources",srcP:"Les informations médicales et juridiques de cette page ont été vérifiées à partir des sources officielles ci-dessous. La page n'a pas encore été relue par un médecin ou une sage-femme.",
+foot:"Cette page est informative et ne remplace pas un avis médical. Pour une réponse sûre, faites un test et parlez à un professionnel de santé. Les dates saisies ne sont envoyées nulle part. Adresses et numéros peuvent changer : appelez avant de vous déplacer.",
+eNo:"Entrez au moins une date : celle du rapport ou le premier jour de vos dernières règles.",eGen:"Un problème est survenu. Vérifiez les dates et réessayez.",
+noSex:`<div class="row"><p>Ajoutez la date du rapport pour calculer aussi la pilule du lendemain et la prise de sang.</p></div>`,eFut:"Une date future n'est pas possible.",
+ec:(n,x)=>`<div class="alert"><b>Il est peut-être encore temps pour la contraception d'urgence.</b> La « pilule du lendemain » est plus efficace dans les 72 heures ; certaines marchent jusqu'à 5 jours (120 heures). ${n?`Il s'est passé ${n} jour(s).`:"Le rapport date d'aujourd'hui."} <b>Allez tout de suite en pharmacie.</b> ${x}</div>`,
+nowT:a=>`<div class="row"><p>Test urinaire</p><div class="big">Vous pouvez faire le test aujourd'hui</div><p>Le résultat devrait être fiable. S'il est négatif et que les règles ne viennent pas, refaites-le le ${a}.</p></div>`,
+waitT:(d,k)=>`<div class="row"><p>Premier jour fiable pour un test urinaire</p><div class="big">${d}</div><p>Encore ${k} jour(s). Un test fait avant peut être négatif même en cas de grossesse.</p></div>`,
+blood:(ok,d)=>`<div class="row"><h3>Prise de sang (bêta-hCG)</h3><p>${ok?"Possible dès maintenant, c'est le résultat le plus sûr.":'Possible à partir du '+d+'.'}</p></div>`,
+sure:d=>`<div class="row"><h3>Pour un négatif sûr</h3><p>Un test négatif le ${d} (3 semaines après le rapport) exclut presque sûrement une grossesse.</p></div>`,
+sure2:`<div class="row"><h3>3 semaines sont passées</h3><p>Un test négatif maintenant est très fiable.</p></div>`,
+exp:(d,late)=>`<div class="row"><h3>Règles attendues</h3><p>${d}${late?` — <b>${late} jour(s) de retard</b>.`:'.'}</p></div>`,
+wk:(w,d,lmp)=>`<div class="row"><h3>Âge estimé si grossesse</h3><p><b>${w} semaine(s) ${d} jour(s)</b> d'aménorrhée ${lmp?'(depuis les dernières règles)':'(estimation grossière depuis le rapport)'}. Seule l'échographie donne l'âge exact.</p></div>`,
+urg:x=>`<div class="note"><b>Le temps compte.</b> S'il y a un risque de grossesse, faites un test et demandez de l'aide cette semaine. ${x}</div>`,
+after:`<div class="note"><b>Vous avez eu vos règles après le rapport.</b> Si c'étaient des règles normales, une grossesse liée à ce rapport est très peu probable. Si le saignement était plus faible, plus court ou différent de d'habitude, faites quand même un test.</div>`,
+left:(w,d)=>`<div class="note"><b>Délai légal en France :</b> s'il y a grossesse, il reste environ <b>${w} semaine(s) ${d} jour(s)</b>. Le délai n'est sans doute pas dépassé : pas de panique, mais n'attendez pas.</div>`,
+over:`<div class="note"><b>Délai légal en France :</b> selon ce calcul approximatif, vous pourriez être proche de la limite. Ce n'est pas sûr : appelez vite le 0 800 08 11 11 et faites une échographie.</div>`
+}};
+
+const C={
+fr:{e:'15 / 112',s:'3114',lim:112,
+law:{tr:"Fransa'da kürtaj (IVG) gebeliğin 14. haftasının sonuna kadar yapılabilir. Bu, son adetin ilk gününden itibaren 16 hafta demektir. İlaçla yöntem son adetten 9 haftaya kadar uygulanır, sonrasında küçük bir işlem yapılır. Gerekçe göstermek gerekmez, karar yalnızca kadına aittir. Kesin haftayı ultrason belirler; bu yüzden \"geç kaldım\" demeden önce mutlaka danışın.",
+ fr:"En France, l'IVG est possible jusqu'à la fin de la 14e semaine de grossesse, soit 16 semaines après le premier jour des dernières règles. La méthode médicamenteuse est possible jusqu'à 9 semaines après les dernières règles, ensuite par aspiration. Pas besoin de justifier : la décision n'appartient qu'à la femme. Seule l'échographie donne l'âge exact, alors renseignez-vous avant de penser qu'il est « trop tard »."},
+doc:{tr:"0 800 08 11 11 numaralı ücretsiz ve anonim hattı arayabilir (pzt–cmt 9:00–20:00) ya da bir doktora, ebeye (sage-femme) veya bir sağlık merkezine gidebilirsiniz. Roubaix'teki yerler aşağıda.",fr:"Appelez le 0 800 08 11 11 (gratuit et anonyme, lun–sam 9h–20h) ou consultez un médecin, une sage-femme ou un centre de santé sexuelle. Les lieux à Roubaix sont listés plus bas."},
+ec:{tr:"Fransa'da eczaneden reçetesiz alınabilir.",fr:"Elle est délivrée sans ordonnance."},
+priv:{tr:"Fransa'da reşitseniz hiç kimsenin bilmesi gerekmez, sağlık çalışanları gizliliğe uymak zorundadır. 18 yaşından küçükseniz ailenize söylemek zorunda değilsiniz; size eşlik edecek güvendiğiniz bir yetişkin seçebilirsiniz.",fr:"En France, si vous êtes majeure, personne n'a besoin de savoir : les soignants sont tenus au secret. Si vous êtes mineure, vous n'êtes pas obligée de prévenir vos parents ; vous pouvez choisir un adulte de confiance pour vous accompagner."},
+cost:{tr:"Fransa'da kürtaj masrafları Sağlık Sigortası (Assurance maladie) tarafından tamamen karşılanır. Sigortanız yoksa ya da gizli kalmak istiyorsanız da çözümler var: 0 800 08 11 11'i arayıp durumunuzu anlatın.",fr:"En France, l'IVG est prise en charge à 100 % par l'Assurance maladie. Sans couverture, ou si vous voulez rester anonyme, il existe des solutions : appelez le 0 800 08 11 11 pour en parler."},
+ps:{tr:"Onu yalnız bırakmayın, açıkça sorun ve <b>3114</b>'ü arayın. Bu hat yakınlar için de 7/24 ücretsiz. Hayati tehlike varsa <b>15</b> veya <b>112</b>.",fr:"Ne la laissez pas seule, posez-lui la question et appelez le <b>3114</b> : la ligne répond aussi aux proches, 24h/24, gratuitement. En cas de danger immédiat, le <b>15</b> ou le <b>112</b>."},
+places:[
+{tg:{tr:"7/24 acil",fr:"Urgences 24h/24"},n:"Centre Hospitalier de Roubaix – Hôpital Victor Provo",a:"11 Boulevard Lacordaire, 59100 Roubaix",tel:"0320993131",td:"03 20 99 31 31",d:{tr:"Roubaix'in devlet hastanesi. Acil servisi 7/24 açık. Kadın doğum servisi, Maternité de Beaumont ve gebelik sonlandırma birimi (orthogénie) var.",fr:"L'hôpital public de Roubaix. Urgences ouvertes 24h/24. Gynécologie-obstétrique (maternité de Beaumont) et centre d'orthogénie (IVG)."}},
+{tg:{tr:"Ücretsiz",fr:"Gratuit"},n:"CeGIDD Roubaix",a:"16 boulevard du Général de Gaulle, 59100 Roubaix",d:{tr:"Ücretsiz cinsel sağlık merkezi: bilgi, test ve danışmanlık. Saatleri için gitmeden önce bakın.",fr:"Centre gratuit d'information et de santé sexuelle : écoute, dépistage, conseils. Vérifiez les horaires avant d'y aller."}},
+{tg:{tr:"Lille, büyük merkez",fr:"Lille, grand centre"},n:"CHU de Lille – Hôpital Jeanne de Flandre",a:"Avenue Eugène Avinée, 59037 Lille",tel:"0320445962",td:"03 20 44 59 62",d:{tr:"Bölgenin en büyük kadın doğum hastanesi. Kadın doğum acili ve gebelik sonlandırma birimi var.",fr:"Le grand hôpital mère-enfant de la région : urgences gynécologiques et obstétricales, service d'orthogénie."}},
+{tg:{tr:"Akşam ve hafta sonu",fr:"Soir et week-end"},n:"SOS Médecins Roubaix",a:"53-55 rue du Maréchal Foch, Roubaix",tel:"0826465959",td:"0 826 46 59 59",d:{tr:"Akşam ve hafta sonu doktor muayenesi.",fr:"Consultations médicales le soir et le week-end."}},
+{tg:{tr:"Her yerde",fr:"Partout"},n:{tr:"Herhangi bir eczane",fr:"N'importe quelle pharmacie"},d:{tr:"Gebelik testi ve ertesi gün hapı reçetesiz. Eczacıya \"test de grossesse\" (gebelik testi) ya da \"pilule du lendemain\" (ertesi gün hapı) demeniz yeterli.",fr:"Test de grossesse et pilule du lendemain, sans ordonnance."}},
+{tg:{tr:"Adres bulmak için",fr:"Pour trouver une adresse"},n:"ivg.gouv.fr · 0 800 08 11 11",d:{tr:"Size en yakın gebelik sonlandırma merkezini ve randevu yollarını bu site ve hat söyler.",fr:"Le site et la ligne vous indiquent les centres d'IVG les plus proches et comment prendre rendez-vous."},url:"https://ivg.gouv.fr"}],
+t:[[{tr:"Acil sağlık yardımı (SAMU)",fr:"SAMU, urgence médicale"},"15"],[{tr:"Avrupa acil numarası",fr:"Numéro d'urgence européen"},"112"],[{tr:"İntihar önleme hattı, 7/24 ücretsiz (yakınlar da arayabilir)",fr:"Prévention du suicide, 24h/24, gratuit (aussi pour les proches)"},"3114"],[{tr:"Gebelik, kürtaj, doğum kontrolü bilgi hattı (anonim, ücretsiz)",fr:"IVG, contraception, sexualités (anonyme, gratuit)"},"0800081111","0 800 08 11 11"]]},
+tr:{e:'112',s:'112',lim:0,
+law:{tr:"Türkiye'de isteğe bağlı gebelik sonlandırma yasal olarak 10. haftaya kadardır. Daha sonrasında, annenin sağlığı ya da bebekte ciddi bir sorun gibi tıbbi durumlarda doktorlar değerlendirme yapar. Kesin haftayı ultrason belirler; bu yüzden \"geç kaldım\" demeden önce mutlaka bir doktorla konuşun.",
+ fr:"En Turquie, l'interruption de grossesse sur demande est légale jusqu'à 10 semaines. Au-delà, les médecins l'évaluent en cas de raison médicale (santé de la mère, problème grave chez le fœtus). Seule l'échographie donne l'âge exact : parlez à un médecin avant de penser qu'il est « trop tard »."},
+doc:{tr:"182'yi arayarak randevu alabilir ya da aile hekiminize gidebilirsiniz.",fr:"Appelez le 182 pour un rendez-vous ou voyez votre médecin de famille (aile hekimi)."},
+ec:{tr:"Eczacınıza danışın.",fr:"Demandez au pharmacien."},
+priv:{tr:"Sağlık çalışanları gizliliğe uymak zorundadır. Türkiye'de gebelik sonlandırma için 18 yaşından küçüklerde veli izni, evli kadınlarda eş izni istenir. Durumunuzu bir doktorla ya da ALO 183 ile konuşabilirsiniz.",fr:"Les soignants sont tenus au secret. En Turquie, une interruption de grossesse demande l'accord des parents pour une mineure et celui du mari pour une femme mariée. Parlez-en à un médecin ou à la ligne ALO 183."},
+cost:{tr:"Aile sağlığı merkezleri ve devlet hastaneleri genel sağlık sigortasıyla ücretsiz ya da düşük ücretlidir. Sigortanız yoksa hastanenin sosyal hizmet birimine ya da ALO 183'e danışın.",fr:"Les centres de santé familiale et hôpitaux publics sont gratuits ou peu chers avec l'assurance santé. Sans assurance, demandez au service social de l'hôpital ou à ALO 183."},
+ps:{tr:"Onu yalnız bırakmayın, açıkça sorun ve <b>112</b>'yi arayın.",fr:"Ne la laissez pas seule, posez-lui la question et appelez le <b>112</b>."},
+places:[
+{tg:{tr:"7/24 acil",fr:"Urgences 24h/24"},n:{tr:"En yakın devlet hastanesinin kadın doğum acili",fr:"Urgences gynécologiques de l'hôpital public le plus proche"},d:{tr:"Şiddetli ağrı, kanama ya da bayılmada doğrudan buraya gidin ya da 112'yi arayın.",fr:"En cas de forte douleur, saignement ou malaise, allez-y directement ou appelez le 112."}},
+{tg:{tr:"Ücretsiz",fr:"Gratuit"},n:{tr:"Aile Sağlığı Merkezi (aile hekimi)",fr:"Centre de santé familiale (aile hekimi)"},d:{tr:"Kan testi, yönlendirme ve doğum kontrolü danışmanlığı.",fr:"Prise de sang, orientation, conseil en contraception."}},
+{tg:{tr:"Her yerde",fr:"Partout"},n:{tr:"Herhangi bir eczane",fr:"N'importe quelle pharmacie"},d:{tr:"Gebelik testi reçetesiz. Ertesi gün hapı için eczacıya danışın.",fr:"Test de grossesse sans ordonnance. Pour la pilule du lendemain, demandez au pharmacien."}}],
+t:[[{tr:"Acil yardım, intihar düşüncesi, şiddetli ağrı",fr:"Urgences, idées suicidaires, forte douleur"},"112"],[{tr:"Doktor randevusu (MHRS)",fr:"Rendez-vous médical (MHRS)"},"182"],[{tr:"ALO Sosyal Destek Hattı",fr:"Ligne de soutien social ALO"},"183"]]}};
+
+const get=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}};
+const put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let L=get('dil','tr'),cc=get('ulke','fr'),R=null;if(!T[L])L='tr';if(!C[cc])cc='fr';
+const $=id=>document.getElementById(id);
+const cfl=$('cflags'),fl=$('flags'),fa=$('fa'),fs=$('fs'),f=$('f'),win=$('win'),err=$('err');
+const D=864e5;
+const day=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const today=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
+const fmtL=(d,l)=>d.toLocaleDateString(l==='fr'?'fr-FR':'tr-TR',{day:'numeric',month:'long',year:'numeric'});
+const fmt=d=>d.toLocaleDateString(L==='fr'?'fr-FR':'tr-TR',{day:'numeric',month:'long',weekday:'long'});
+const add=(d,n)=>new Date(d.getTime()+n*D);
+const diff=(a,b)=>Math.round((a-b)/D);
+const t0=today();const iso=`${t0.getFullYear()}-${String(t0.getMonth()+1).padStart(2,'0')}-${String(t0.getDate()).padStart(2,'0')}`;
+$('ili').max=iso;$('adet').max=iso;
+const tx=v=>typeof v==='string'?v:v[L];
+
+const render=()=>{
+ const t=T[L],c=C[cc];
+ const sub=x=>x.replace(/\{E\}/g,c.e).replace(/\{S\}/g,c.s).replace('{DOC}',c.doc[L]).replace('{PRIV}',c.priv[L]).replace('{COST}',c.cost[L]).replace('{PS}',c.ps[L]);
+ document.documentElement.lang=L;
+ document.querySelectorAll('[data-t]').forEach(el=>{el.innerHTML=sub(t[el.dataset.t])});
+ document.querySelectorAll('[data-c]').forEach(b=>{b.textContent=t.ctry[b.dataset.c];b.setAttribute('aria-pressed',b.dataset.c===cc)});
+ document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
+ document.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===R));
+ $('rm').innerHTML=R?sub(t.rm[R]):'';
+ const was=[...fl.querySelectorAll('input')].map(i=>i.checked);
+ const cw=[...cfl.querySelectorAll('input')].map(i=>i.checked);
+ cfl.innerHTML=t.cflags.map((x,i)=>`<label class="chk" for="c${i}"><input type="checkbox" id="c${i}"${cw[i]?' checked':''}><span>${x}</span></label>`).join('');
+ fl.innerHTML=t.flags.map((x,i)=>`<label class="chk" for="r${i}"><input type="checkbox" id="r${i}"${was[i]?' checked':''}><span>${x}</span></label>`).join('');
+ upd();
+ $('law').textContent=c.law[L];
+ $('places').innerHTML=c.places.map(p=>`<div class="place"><span class="tg">${tx(p.tg)}</span><h3>${tx(p.n)}</h3>${p.a?`<p>${p.a}</p>`:''}<p>${tx(p.d)}</p>${p.tel?`<p><a href="tel:${p.tel}">${p.td}</a></p>`:''}${p.url?`<p><a href="${p.url}">${p.url.replace('https://','')}</a></p>`:''}</div>`).join('');
+ $('faq').innerHTML=t.faq.map(([q,a])=>`<details><summary>${q}</summary><p>${sub(a)}</p></details>`).join('');
+ $('tels').innerHTML=c.t.map(([a,n,l])=>`<div class="tel"><span>${a[L]}</span><a href="tel:${n}">${l||n}</a></div>`).join('');
+ document.title=L==='fr'?'Suis-je enceinte ?':'Hamilelik Şüphesi Rehberi';
+ $('bb').textContent=timer?t.bStop:t.bStart;
+ if(win.classList.contains('on'))calc(false);
+ if(typeof genOn!=='undefined'&&genOn)general();
+};
+let evOn=false;
+const evaluate=()=>{const b=[...fl.querySelectorAll('input')].map(i=>i.checked),t=T[L];
+ const urg=b.slice(0,4).some(Boolean),fev=b[4];const on=t.why.filter((_,i)=>b[i]);
+ const anyC=[...cfl.querySelectorAll('input')].some(i=>i.checked);let h;if(urg)h=`<div class="alert">${t.evUrg.replace('{E}',C[cc].e)}</div>`;else if(fev)h=`<div class="note">${t.evFev}</div>`;else if(!anyC)h=`<div class="note">${t.evNone}</div>`;else h='';
+ if(on.length)h+=`<p style="margin:12px 0 0">${t.evWhy}</p><ul>${on.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+ const cb=[...cfl.querySelectorAll('input')].map(i=>i.checked),con=t.cwhy.filter((_,i)=>cb[i]).map(x=>x.replace('{S}',C[cc].s));
+ if(con.length)h+=`<div class="note" style="margin-top:12px">${t.evCm}<ul>${con.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+ fa.innerHTML=h;fa.hidden=false;evOn=true};
+const upd=()=>{const b=[...fl.querySelectorAll('input')].map(i=>i.checked);fs.hidden=!b[5];if(evOn)evaluate()};
+$('ev').addEventListener('click',evaluate);
+fl.addEventListener('change',()=>{upd();if(win.classList.contains('on'))calc(false)});
+cfl.addEventListener('change',()=>{if(evOn)evaluate();if(win.classList.contains('on'))calc(false)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-c],[data-l],[data-r]');if(!b)return;
+ if(b.dataset.c){cc=b.dataset.c;put('ulke',cc)}else if(b.dataset.l){L=b.dataset.l;put('dil',L)}else{R=b.dataset.r}render()});
+
+const summary=(I,A,cy,gd,lmp,late,showW)=>{
+ const sl=cc==='fr'?'fr':'tr';
+ const sym=[...[...cfl.querySelectorAll('input')].map((i,k)=>i.checked?T[sl].cflags[k]:null),...[...fl.querySelectorAll('input')].map((i,k)=>i.checked?T[sl].flags[k]:null)].filter(Boolean);
+ const w=Math.floor(gd/7),d=gd%7;
+ if(sl==='fr')return ["Résumé pour la consultation",`Rapport non protégé : ${I?fmtL(I,'fr'):'non précisé'}`,`Dernières règles : ${A?fmtL(A,'fr'):'inconnues'}`,`Cycle : ${cy} jours`,late?`Retard de règles : ${late} jour(s)`:null,showW?`Âge estimé si grossesse : ${w} SA ${d} j (${lmp?'selon les dernières règles':'estimation depuis le rapport'})`:null,`Symptômes : ${sym.length?sym.join(', '):'aucun coché'}`,"Demande : test de grossesse / bêta-hCG, échographie de datation, information sur les options."].filter(Boolean).join('\n');
+ return ["Muayene için özet",`Korunmasız ilişki: ${I?fmtL(I,'tr'):'belirtilmedi'}`,`Son adet: ${A?fmtL(A,'tr'):'bilinmiyor'}`,`Döngü: ${cy} gün`,late?`Adet gecikmesi: ${late} gün`:null,showW?`Hamilelik varsa tahmini süre: ${w} hafta ${d} gün (${lmp?'son adete göre':'ilişki tarihine göre tahmin'})`:null,`Belirtiler: ${sym.length?sym.join(', '):'işaretlenmedi'}`,"İstek: gebelik testi / beta-hCG, hafta tespiti için ultrason, seçenekler hakkında bilgi."].filter(Boolean).join('\n');
+};
+
+const calc=scroll=>{
+ const t=T[L],c=C[cc];err.textContent='';err.classList.remove('show');
+ const fail=m=>{err.textContent=m;err.classList.add('show');win.classList.remove('on');$('sumBox').hidden=true;err.scrollIntoView({block:'center'})};
+ try{
+ const iv=$('ili').value,av=$('adet').value;
+ let cy=parseInt($('dng').value,10);if(!(cy>=20&&cy<=45))cy=28;
+ if(!iv&&!av)return fail(t.eNo);
+ const N=today(),I=iv?day(iv):null,A=av?day(av):null;
+ if((I&&I>N)||(A&&A>N))return fail(t.eFut);
+ const exp=A?add(A,cy):null,late=exp&&N>exp?diff(N,exp):0;
+ let h='',gd,lmp,showW;
+ if(!I){
+  // sadece son adet tarihi
+  lmp=true;gd=diff(N,A);showW=gd>=28;
+  h+=N>=exp?t.nowT(fmt(add(N,4))):t.waitT(fmt(exp),diff(exp,N));
+  h+=t.noSex;
+  h+=t.exp(fmt(exp),late);
+  if(showW){h+=t.wk(Math.floor(gd/7),gd%7,true);if(gd>=42)h+=t.urg(c.doc[L]);if(c.lim){const left=c.lim-gd;h+=left>0?t.left(Math.floor(left/7),left%7):t.over}}
+ }else{
+  const since=diff(N,I),blood=add(I,14),aft=!!(A&&A>I);
+  const home=A&&!aft?new Date(Math.max(exp,add(I,14))):add(I,21),sure=add(I,21);
+  if(aft)h+=t.after;
+  if(since<=5&&!aft)h+=t.ec(since,c.ec[L]);
+  h+=N>=home?t.nowT(fmt(add(N,4))):t.waitT(fmt(home),diff(home,N));
+  h+=t.blood(N>=blood,fmt(blood));
+  h+=N<sure?t.sure(fmt(sure)):t.sure2;
+  if(exp)h+=t.exp(fmt(exp),late);
+  lmp=!!(A&&A<=I);gd=lmp?diff(N,A):since+14;showW=since>=10&&!aft;
+  if(showW){
+   h+=t.wk(Math.floor(gd/7),gd%7,lmp);
+   if(gd>=42)h+=t.urg(c.doc[L]);
+   if(c.lim){const left=c.lim-gd;h+=left>0?t.left(Math.floor(left/7),left%7):t.over}
+  }
+ }
+ win.innerHTML=h;win.classList.add('on');
+ $('sum').textContent=summary(I,A,cy,gd,lmp,late,showW);$('sumBox').hidden=false;$('copied').textContent='';
+ if(scroll)win.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
+ }catch(x){fail(t.eGen)}
+};
+f.addEventListener('submit',e=>{e.preventDefault();calc(true)});
+$('calcB').addEventListener('click',()=>calc(true));
+f.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();calc(true)}});
+$('copy').addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText($('sum').textContent);$('copied').textContent=T[L].copied}
+ catch(e){const r=document.createRange();r.selectNodeContents($('sum'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('copied').textContent=T[L].copyFail}
+});
+
+let timer=null,ph=0;
+const ball=$('ball'),bt=$('bt');
+const steps=[['bIn',4,1],['bHold',4,1],['bOut',6,.6]];
+const tick=()=>{const[k,s,sc]=steps[ph];bt.textContent=T[L][k];ball.style.transitionDuration=s+'s';ball.style.transform=`scale(${sc})`;timer=setTimeout(()=>{ph=(ph+1)%3;tick()},s*1000)};
+$('bb').addEventListener('click',()=>{
+ if(timer){clearTimeout(timer);timer=null;bt.textContent='';ball.style.transform='scale(.6)';$('bb').textContent=T[L].bStart}
+ else{ph=0;$('bb').textContent=T[L].bStop;tick()}
+});
+
+const stateNow=()=>{const iv=$('ili').value,av=$('adet').value;if(!iv&&!av)return null;
+ let cy=parseInt($('dng').value,10);if(!(cy>=20&&cy<=45))cy=28;
+ const N=today(),I=iv?day(iv):null,A=av?day(av):null;if((I&&I>N)||(A&&A>N))return null;
+ const exp=A?add(A,cy):null,late=exp&&N>exp?diff(N,exp):0,aft=!!(I&&A&&A>I);
+ let home,since=null,gd,showW;
+ if(!I){home=exp;gd=diff(N,A);showW=gd>=28}else{since=diff(N,I);home=A&&!aft?new Date(Math.max(exp,add(I,14))):add(I,21);gd=A&&!aft?diff(N,A):since+14;showW=since>=10&&!aft}
+ return{N,I,A,home,since,gd,showW,late,aft}};
+const general=()=>{const t=T[L],g=t.g,c=C[cc],st=stateNow();
+ const b=[...fl.querySelectorAll('input')].map(i=>i.checked);const urg=b.slice(0,4).some(Boolean),fev=b[4],self=b[5];
+ const sub=x=>x.replace(/\{E\}/g,c.e).replace(/\{S\}/g,c.s).replace('{DOC}',c.doc[L]);
+ const wk=n=>L==='fr'?`${Math.floor(n/7)} semaine(s) ${n%7} jour(s)`:`${Math.floor(n/7)} hafta ${n%7} gün`;
+ const steps=[];let lvl='c';
+ if(urg){steps.push(sub(g.urg));lvl='a'}
+ if(fev){steps.push(g.fev);lvl='a'}
+ if(st&&st.since!==null&&st.since<=5&&!st.aft&&R!=='pos'){steps.push(g.ec.replace('{N}',st.since));lvl='a'}
+ if(R==='pos'){steps.push(sub(g.pos));if(lvl==='c')lvl='b';
+  if(st&&st.showW){steps.push(g.posW.replace('{W}',wk(st.gd)));if(c.lim){const left=c.lim-st.gd;steps.push(left>0?g.left.replace('{L}',wk(left)):g.over)}}}
+ else if(R==='unk'){steps.push(g.unk);if(lvl==='c')lvl='b'}
+ else if(R==='neg'){if(!st)steps.push(g.negNoDate);else if(st.N>=st.home)steps.push(g.negOk);else{steps.push(g.negEarly.replace('{D}',fmt(st.home)));if(lvl==='c')lvl='b'}}
+ else{if(!st)steps.push(g.noDate);else if(st.aft)steps.push(g.aft);else if(st.N>=st.home){steps.push(g.testNow);if(lvl==='c')lvl='b'}else steps.push(g.testWait.replace('{D}',fmt(st.home)))}
+ if(st&&st.aft&&R)steps.push(g.aft);
+ const cn=[...cfl.querySelectorAll('input')].map((i,k)=>i.checked?t.cflags[k].toLowerCase():null).filter(Boolean);
+ if(cn.length)steps.push(t.gCm.replace('{X}',cn.join(', ')));
+ if(st&&st.late&&R!=='neg')steps.push(g.late.replace('{N}',st.late));
+ let v;
+ if(R==='pos')v=g.vPos;else if(R==='unk')v=g.vUnk;
+ else if(R==='neg')v=!st?g.vNegNo:(st.N>=st.home?g.vNegOk:g.vNegEarly);
+ else if(st&&st.aft)v=g.vAft;else if(st&&st.late>=7)v=g.vLate;else if(st&&st.late)v=g.vLate1;else if(st)v=g.vLow;else v=g.vNone;
+ let h='';
+ if(self)h+=`<div class="alert">${sub(g.self)}</div>`;
+ h+=`<div class="verd"><p class="vt">${g.vT}</p><p class="vv">${v[0]}</p><p>${v[1]}</p><p class="vn">${g.vNote}</p></div>`;
+ h+=`<div class="plan"><span class="lvl ${lvl}">${g['lvl'+lvl.toUpperCase()]}</span><h3>${g['h'+lvl.toUpperCase()]}</h3><ol class="steps">${steps.map(x=>`<li>${x}</li>`).join('')}</ol><p style="margin:10px 0 0;color:var(--mut)">${g.end}</p></div>`;
+ $('gen').innerHTML=h;genOn=true;};
+let genOn=false;
+$('genB').addEventListener('click',()=>{general();$('gen').scrollIntoView({behavior:'smooth',block:'start'})});
+render();
+}
+</script>
+</body>
+</html>
